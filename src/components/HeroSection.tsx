@@ -1,0 +1,50 @@
+import React from 'react';
+import { FadeIn } from './FadeIn';
+import { ContactButton } from './ContactButton';
+import { Navbar, PageRoute } from './Navbar.tsx';
+import { LivingPortrait } from './LivingPortrait';
+
+interface HeroSectionProps {
+  onContactClick: () => void;
+  onNavigate: (page: PageRoute) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavigate }) => {
+  return (
+    <section
+      className="relative h-screen flex flex-col justify-between bg-[#0C0C0C]"
+      style={{ overflowX: 'clip' }}
+    >
+      {/* Navbar */}
+      <Navbar currentPage="home" onNavigate={onNavigate} />
+
+      {/* Massive Gradient Heading */}
+      <div className="overflow-hidden px-4 md:px-8 relative z-0">
+        <FadeIn delay={0.15} y={40}>
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[9.4vw] sm:text-[9.8vw] md:text-[10vw] lg:text-[10.4vw] mt-6 sm:mt-4 md:-mt-5">
+            Hi, i&apos;m ayushman
+          </h1>
+        </FadeIn>
+      </div>
+
+      {/* Centered Living Portrait */}
+      <LivingPortrait />
+
+      {/* Bottom Bar */}
+      <div className="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
+        <FadeIn delay={0.35} y={20}>
+          <p
+            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
+            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+          >
+            a full-stack &amp; ai engineer crafting scalable and intelligent web systems
+          </p>
+        </FadeIn>
+
+        <FadeIn delay={0.5} y={20}>
+          <ContactButton onClick={onContactClick} />
+        </FadeIn>
+      </div>
+    </section>
+  );
+};

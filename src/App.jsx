@@ -1,67 +1,95 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import SystemDemos from './components/SystemDemos';
-import WhyHireMe from './components/WhyHireMe';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Certifications from './components/Certifications';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import ResumeModal from './components/ResumeModal';
+import { useEffect, useState } from 'react';
+import { HeroSection } from './components/HeroSection';
+import { MarqueeSection } from './components/MarqueeSection';
+import { AboutSection } from './components/AboutSection';
+import { ServicesSection } from './components/ServicesSection';
+import { ProjectsSection } from './components/ProjectsSection';
+import { ContactModal } from './components/ContactModal';
+import { ContactPage } from './components/ContactPage';
+import { Navbar } from './components/Navbar.tsx';
+
+function parseHashRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (raw === 'about' || raw === 'services' || raw === 'projects' || raw === 'contact') {
+    return raw;
+  }
+  return 'home';
+}
 
 export default function App() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
-  
-  // Default to Light theme as explicitly requested!
-  const [isDark, setIsDark] = useState(false);
+  const [page, setPage] = useState(parseHashRoute);
+  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDark]);
+    const onHashChange = () => {
+      setPage(parseHashRoute());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
-  const toggleTheme = () => {
-    setIsDark((prev) => !prev);
+  const navigate = next => {
+    const nextHash = next === 'home' ? '#/' : `#/${next}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    setPage(next);
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#080a0f] text-slate-800 dark:text-slate-100 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] selection:bg-red-500 selection:text-white transition-colors duration-200">
-      
-      {/* Header naturally in document flow (scrolls away on page scroll) */}
-      <Navbar
-        onOpenResume={() => setIsResumeOpen(true)}
-        isDark={isDark}
-        toggleTheme={toggleTheme}
-      />
-      
-      {/* Main Content */}
-      <main className="flex-1 pt-6 sm:pt-8 space-y-10 sm:space-y-14">
-        <Hero
-          onOpenResume={() => setIsResumeOpen(true)}
-          isDark={isDark}
-        />
-        <SystemDemos isDark={isDark} />
-        <WhyHireMe />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Certifications />
-        <Contact />
-      </main>
+    <div
+      className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA]"
+      style={{ overflowX: 'clip', fontFamily: "'Kanit', sans-serif" }}
+    >
+      {page === 'home' && (
+        <main>
+          <HeroSection
+            onContactClick={() => navigate('contact')}
+            onNavigate={navigate}
+          />
+          <MarqueeSection />
+          <AboutSection onContactClick={() => navigate('contact')} />
+          <ServicesSection />
+          <ProjectsSection />
+        </main>
+      )}
 
-      {/* Footer */}
-      <Footer onOpenResume={() => setIsResumeOpen(true)} />
+      {page === 'about' && (
+        <main>
+          <Navbar currentPage="about" onNavigate={navigate} />
+          <AboutSection onContactClick={() => navigate('contact')} />
+        </main>
+      )}
 
-      {/* Interactive Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {page === 'services' && (
+        <main>
+          <div className="bg-[#0C0C0C] pb-10">
+            <Navbar currentPage="services" onNavigate={navigate} />
+          </div>
+          <ServicesSection />
+        </main>
+      )}
+
+      {page === 'projects' && (
+        <main>
+          <div className="bg-[#0C0C0C] pb-10">
+            <Navbar currentPage="projects" onNavigate={navigate} />
+          </div>
+          <ProjectsSection />
+        </main>
+      )}
+
+      {page === 'contact' && (
+        <main>
+          <Navbar currentPage="contact" onNavigate={navigate} />
+          <ContactPage />
+        </main>
+      )}
+
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }
