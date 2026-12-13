@@ -9,6 +9,7 @@ interface FadeInProps {
   y?: number;
   className?: string;
   as?: keyof React.JSX.IntrinsicElements;
+  immediate?: boolean;
 }
 
 export const FadeIn: React.FC<FadeInProps> = ({
@@ -19,8 +20,26 @@ export const FadeIn: React.FC<FadeInProps> = ({
   y = 30,
   className = '',
   as = 'div',
+  immediate = false,
 }) => {
   const MotionComponent = useMemo(() => motion.create(as), [as]);
+
+  if (immediate) {
+    return (
+      <MotionComponent
+        initial={{ opacity: 0, x, y }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{
+          duration,
+          delay,
+          ease: [0.25, 0.1, 0.25, 1],
+        }}
+        className={className}
+      >
+        {children}
+      </MotionComponent>
+    );
+  }
 
   return (
     <MotionComponent
