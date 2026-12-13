@@ -18,10 +18,10 @@ const NAV_ITEMS: { id: PageRoute; label: string; href: string }[] = [
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   return (
-    <FadeIn delay={0} y={-20} as="header" className="relative z-30 px-6 md:px-10 pt-6 md:pt-8">
+    <FadeIn delay={0} y={-20} as="header" className="relative z-30 px-4 sm:px-6 md:px-10 pt-5 sm:pt-6 md:pt-8">
       <nav
         aria-label="Primary Navigation"
-        className="flex items-center justify-between text-[#D7E2EA] font-medium uppercase tracking-wider text-xs sm:text-sm md:text-lg lg:text-[1.4rem]"
+        className="flex items-center justify-between gap-2 text-[#D7E2EA] font-medium uppercase tracking-wider text-[11px] sm:text-sm md:text-lg lg:text-[1.4rem]"
       >
         {NAV_ITEMS.map(item => {
           const active = currentPage === item.id;

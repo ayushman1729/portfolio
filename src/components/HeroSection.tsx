@@ -19,9 +19,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       <Navbar currentPage="home" onNavigate={onNavigate} />
 
       {/* Massive Gradient Heading */}
-      <div className="overflow-hidden px-4 md:px-8 relative z-0">
+      <div className="overflow-hidden px-3 sm:px-6 md:px-8 relative z-0">
         <FadeIn delay={0.15} y={40}>
-          <h1 className="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[9.4vw] sm:text-[9.8vw] md:text-[10vw] lg:text-[10.4vw] mt-6 sm:mt-4 md:-mt-5">
+          <h1 className="hero-heading font-black uppercase tracking-tight leading-[0.95] whitespace-nowrap w-full text-center text-[8.6vw] sm:text-[9.4vw] md:text-[9.8vw] lg:text-[10.4vw] mt-4 sm:mt-4 md:-mt-5">
             Hi, i&apos;m ayushman
           </h1>
         </FadeIn>
