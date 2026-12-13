@@ -34,10 +34,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       <div className="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
         <FadeIn immediate delay={0.35} y={20}>
           <p
-            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
-            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[180px] sm:max-w-[240px] md:max-w-[300px]"
+            style={{ fontSize: 'clamp(0.7rem, 1.3vw, 1.35rem)' }}
           >
-            a full-stack &amp; ai engineer crafting scalable and intelligent web systems
+            a full-stack &amp; ai engineer crafting scalable systems — with Mina, my interactive 3D companion
           </p>
         </FadeIn>
 
