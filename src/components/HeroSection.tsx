@@ -12,7 +12,7 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavigate }) => {
   return (
     <section
-      className="relative h-screen flex flex-col justify-between bg-[#0C0C0C]"
+      className="relative h-[100svh] sm:h-screen flex flex-col justify-between bg-[#0C0C0C]"
       style={{ overflowX: 'clip' }}
     >
       {/* Navbar */}
@@ -31,7 +31,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       <LivingPortrait />
 
       {/* Bottom Bar */}
-      <div className="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
+      <div className="mt-auto flex justify-between items-end px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">
         <FadeIn immediate delay={0.35} y={20}>
           <p
             className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
