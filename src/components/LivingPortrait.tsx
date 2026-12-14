@@ -285,32 +285,6 @@ export const LivingPortrait: React.FC = () => {
     let leanX = 0, leanY = 0, lvX = 0, lvY = 0, wantLean: [number, number] = [0, 0];
     let hairI = -1;
     const pullNow = [0, 0];
-    let talkFace: string | null = null;
-    let talkListening = false;
-    const TALK_FRAMES = ['yawn1', 'whistle1', 'laugh', 'grin', 'rest', 'yawn1', 'whistle2'];
-    let talkIdx = 0;
-
-    const onMinaTalk = (ev: Event) => {
-      const detail = (ev as CustomEvent<{ state: 'listen' | 'speak' | 'pulse' | 'stop' }>).detail;
-      if (!detail) return;
-      if (detail.state === 'listen') {
-        talkListening = true;
-        talkFace = 'raised';
-        wake(performance.now());
-      } else if (detail.state === 'speak') {
-        talkListening = false;
-        talkIdx = (talkIdx + 1) % TALK_FRAMES.length;
-        talkFace = TALK_FRAMES[talkIdx];
-        wake(performance.now());
-      } else if (detail.state === 'pulse') {
-        talkIdx = (talkIdx + 1) % TALK_FRAMES.length;
-        talkFace = TALK_FRAMES[talkIdx];
-      } else {
-        talkListening = false;
-        talkFace = null;
-      }
-    };
-    window.addEventListener('mina:talk', onMinaTalk);
 
     const fileOf = (cell: string) => (cell === 'rest' ? 'rest' : EYEFILE[cell]);
     const setFace = (n: string, ms: number) => { logical = n; logicalMs = ms; };
@@ -542,8 +516,6 @@ export const LivingPortrait: React.FC = () => {
       let want: string | null = 'rest';
       const pull = brush ? Math.hypot(brush.px, brush.py) : 0;
       if (act) want = null;
-      else if (talkFace) want = talkFace;
-      else if (talkListening) want = 'raised';
       else if (pressed) want = pull > 0.24 ? 'scared' : pull > 0.1 ? 'ouch' : pull > 0.02 || zoneAt(downU, downV) !== 'hair' ? 'shock' : 'rest';
       else if (moodFace && now < moodUntil) want = moodFace;
       else if (shake > 0.55) want = shake > 0.92 ? 'sick' : 'wind';
