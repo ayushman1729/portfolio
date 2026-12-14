@@ -3,6 +3,7 @@ import { FadeIn } from './FadeIn';
 import { ContactButton } from './ContactButton';
 import { Navbar, PageRoute } from './Navbar.tsx';
 import { LivingPortrait } from './LivingPortrait';
+import { MinaVoiceAssistant } from './MinaVoiceAssistant';
 
 interface HeroSectionProps {
   onContactClick: () => void;
@@ -31,19 +32,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       <LivingPortrait />
 
       {/* Bottom Bar */}
-      <div className="mt-auto flex justify-between items-end px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">
-        <FadeIn immediate delay={0.35} y={20}>
-          <p
-            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
-            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
-          >
-            a full-stack &amp; ai engineer crafting scalable and intelligent web systems
-          </p>
-        </FadeIn>
+      <div className="mt-auto flex flex-col gap-3 px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">
+        <div className="flex justify-center md:hidden">
+          <MinaVoiceAssistant />
+        </div>
+        <div className="flex justify-between items-end gap-4">
+          <FadeIn immediate delay={0.35} y={20}>
+            <p
+              className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
+              style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+            >
+              a full-stack &amp; ai engineer crafting scalable and intelligent web systems
+            </p>
+          </FadeIn>
 
-        <FadeIn immediate delay={0.5} y={20}>
-          <ContactButton onClick={onContactClick} />
-        </FadeIn>
+          <div className="hidden md:flex">
+            <MinaVoiceAssistant />
+          </div>
+
+          <FadeIn immediate delay={0.5} y={20}>
+            <ContactButton onClick={onContactClick} />
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
