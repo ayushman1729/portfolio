@@ -21,7 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       setShowMina(prev => !prev);
     }, 30000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [showMina]);
 
   return (
     <section
@@ -68,19 +68,75 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
       <LivingPortrait active={showMina} />
 
       {/* Bottom Bar */}
-      <div className="mt-auto flex justify-between items-end px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">
-        <FadeIn immediate delay={0.35} y={20}>
-          <p
-            className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
-            style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+      <div className="mt-auto flex flex-col gap-3 px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">
+        <div className="flex justify-center md:hidden">
+          <div
+            role="group"
+            aria-label="Switch 3D character"
+            className="inline-flex items-center gap-1 rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/85 p-1 backdrop-blur-sm"
           >
-            a full-stack &amp; ai engineer crafting scalable and intelligent web systems
-          </p>
-        </FadeIn>
+            <button
+              type="button"
+              onClick={() => setShowMina(false)}
+              className={`rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-widest transition-colors cursor-pointer ${
+                !showMina ? 'bg-[#D7E2EA] text-[#0C0C0C]' : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
+              }`}
+            >
+              01 · Jack
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowMina(true)}
+              className={`rounded-full px-3 py-1 text-[10px] font-medium uppercase tracking-widest transition-colors cursor-pointer ${
+                showMina ? 'bg-[#D7E2EA] text-[#0C0C0C]' : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
+              }`}
+            >
+              02 · Mina
+            </button>
+          </div>
+        </div>
 
-        <FadeIn immediate delay={0.5} y={20}>
-          <ContactButton onClick={onContactClick} />
-        </FadeIn>
+        <div className="flex justify-between items-end gap-4">
+          <FadeIn immediate delay={0.35} y={20}>
+            <p
+              className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]"
+              style={{ fontSize: 'clamp(0.75rem, 1.4vw, 1.5rem)' }}
+            >
+              a full-stack &amp; ai engineer crafting scalable and intelligent web systems
+            </p>
+          </FadeIn>
+
+          <div className="hidden md:flex">
+            <div
+              role="group"
+              aria-label="Switch 3D character"
+              className="inline-flex items-center gap-1 rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/85 p-1 backdrop-blur-sm"
+            >
+              <button
+                type="button"
+                onClick={() => setShowMina(false)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-widest transition-colors cursor-pointer ${
+                  !showMina ? 'bg-[#D7E2EA] text-[#0C0C0C]' : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
+                }`}
+              >
+                01 · Jack
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowMina(true)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-widest transition-colors cursor-pointer ${
+                  showMina ? 'bg-[#D7E2EA] text-[#0C0C0C]' : 'text-[#D7E2EA]/70 hover:text-[#D7E2EA]'
+                }`}
+              >
+                02 · Mina
+              </button>
+            </div>
+          </div>
+
+          <FadeIn immediate delay={0.5} y={20}>
+            <ContactButton onClick={onContactClick} />
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
