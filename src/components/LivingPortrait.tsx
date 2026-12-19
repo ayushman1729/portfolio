@@ -6,9 +6,10 @@ const FALLBACK_SRC =
 
 interface LivingPortraitProps {
   active?: boolean;
+  onBubbleClick?: () => void;
 }
 
-export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true }) => {
+export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true, onBubbleClick }) => {
   useEffect(() => {
     if ((window as unknown as { __faceEngine?: boolean }).__faceEngine) return;
 
@@ -617,6 +618,19 @@ export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true })
       aria-hidden={!active}
     >
       <FadeIn delay={0.6} y={30}>
+        {onBubbleClick && (
+          <button
+            type="button"
+            onClick={onBubbleClick}
+            className="group absolute -top-6 sm:-top-4 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded-2xl border border-[#D7E2EA]/35 bg-[#16161A]/95 px-3.5 py-2 text-[11px] sm:text-xs font-normal tracking-wide text-[#D7E2EA] shadow-xl backdrop-blur-md transition-all duration-200 hover:border-[#D7E2EA] hover:bg-[#1E1E24] hover:scale-[1.03] cursor-pointer"
+          >
+            <span>Hi, I&apos;m Mina. How can I help you?</span>
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rotate-45 border-b border-r border-[#D7E2EA]/35 bg-[#16161A]/95 transition-colors group-hover:border-[#D7E2EA] group-hover:bg-[#1E1E24]"
+            />
+          </button>
+        )}
         <div className="hero-portrait-inner" id="magnetInner">
           <img id="faceFallback" src={FALLBACK_SRC} alt="Portrait" />
           <canvas id="faceGl" aria-hidden="true" />
