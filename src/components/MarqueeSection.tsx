@@ -42,6 +42,11 @@ const PROJECT_TILES: MarqueeTile[] = [
     title: 'EchoPulse',
     url: 'https://echopulse-nine.vercel.app',
   },
+  {
+    src: './projects/shrisaimotors.png',
+    title: 'Shri Sai Motors',
+    url: 'https://shrisaimotors.vercel.app',
+  },
 ];
 
 const ROW_1 = [...PROJECT_TILES, ...PROJECT_TILES, ...PROJECT_TILES];
