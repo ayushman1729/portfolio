@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FadeIn } from './FadeIn';
+import { Magnet } from './Magnet';
 import { ContactButton } from './ContactButton';
 import { Navbar, PageRoute } from './Navbar.tsx';
 import { LivingPortrait } from './LivingPortrait';
@@ -9,7 +10,19 @@ interface HeroSectionProps {
   onNavigate: (page: PageRoute) => void;
 }
 
+const JACK_PORTRAIT_URL =
+  'https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png';
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavigate }) => {
+  const [showMina, setShowMina] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setShowMina(prev => !prev);
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section
       className="relative h-[100svh] sm:h-screen flex flex-col justify-between bg-[#0C0C0C]"
@@ -27,8 +40,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onContactClick, onNavi
         </FadeIn>
       </div>
 
-      {/* Centered Living Portrait */}
-      <LivingPortrait />
+      {/* Character 1 (First on load): Jack Magnetic Portrait */}
+      <div
+        className={`absolute left-1/2 -translate-x-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0 transition-opacity duration-700 ease-in-out ${
+          !showMina ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={showMina}
+      >
+        <FadeIn immediate delay={0.6} y={30}>
+          <Magnet
+            padding={150}
+            strength={3}
+            activeTransition="transform 0.3s ease-out"
+            inactiveTransition="transform 0.6s ease-in-out"
+          >
+            <img
+              src={JACK_PORTRAIT_URL}
+              alt="Jack 3D creator portrait"
+              className="w-full h-auto object-contain select-none pointer-events-none"
+              draggable={false}
+            />
+          </Magnet>
+        </FadeIn>
+      </div>
+
+      {/* Character 2 (Auto-swaps every 30s): Mina Living Portrait */}
+      <LivingPortrait active={showMina} />
 
       {/* Bottom Bar */}
       <div className="mt-auto flex justify-between items-end px-4 sm:px-6 md:px-10 pb-5 sm:pb-8 md:pb-10 relative z-20">

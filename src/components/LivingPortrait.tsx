@@ -4,7 +4,11 @@ import { FadeIn } from './FadeIn';
 const FALLBACK_SRC =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261031_040619_2f6f349e-a4a7-40db-8e9b-03b6acd8b99a.png&w=1024&q=92';
 
-export const LivingPortrait: React.FC = () => {
+interface LivingPortraitProps {
+  active?: boolean;
+}
+
+export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true }) => {
   useEffect(() => {
     if ((window as unknown as { __faceEngine?: boolean }).__faceEngine) return;
 
@@ -605,7 +609,13 @@ export const LivingPortrait: React.FC = () => {
   }, []);
 
   return (
-    <div className="hero-portrait-wrap" id="magnetWrap">
+    <div
+      className={`hero-portrait-wrap transition-opacity duration-700 ease-in-out ${
+        active ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      }`}
+      id="magnetWrap"
+      aria-hidden={!active}
+    >
       <FadeIn delay={0.6} y={30}>
         <div className="hero-portrait-inner" id="magnetInner">
           <img id="faceFallback" src={FALLBACK_SRC} alt="Portrait" />
