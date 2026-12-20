@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { HeroSection } from './components/HeroSection';
-import { MarqueeSection } from './components/MarqueeSection';
-import { AboutSection } from './components/AboutSection';
-import { ServicesSection } from './components/ServicesSection';
+import { MotionHero } from './components/MotionHero';
+import { MotionMetrics } from './components/MotionMetrics';
+import { MotionSystemCards } from './components/MotionSystemCards';
 import { ProjectsSection } from './components/ProjectsSection';
-import { ContactModal } from './components/ContactModal';
+import { MotionOutro } from './components/MotionOutro';
 import { ContactPage } from './components/ContactPage';
 import { Navbar } from './components/Navbar.tsx';
 
@@ -18,7 +17,6 @@ function parseHashRoute() {
 
 export default function App() {
   const [page, setPage] = useState(parseHashRoute);
-  const [contactOpen, setContactOpen] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -40,45 +38,43 @@ export default function App() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-[#0C0C0C] text-[#D7E2EA]"
-      style={{ overflowX: 'clip', fontFamily: "'Kanit', sans-serif" }}
-    >
+    <div className="min-h-screen bg-[#0C0C0C] text-[#F5F4F0]" style={{ overflowX: 'clip' }}>
       {page === 'home' && (
         <main>
-          <HeroSection
-            onContactClick={() => navigate('contact')}
-            onNavigate={navigate}
-          />
-          <MarqueeSection />
-          <AboutSection onContactClick={() => navigate('contact')} />
-          <ServicesSection />
+          <MotionHero onNavigate={navigate} />
+          <MotionMetrics />
+          <MotionSystemCards />
           <ProjectsSection />
+          <MotionOutro />
         </main>
       )}
 
       {page === 'about' && (
         <main>
-          <Navbar currentPage="about" onNavigate={navigate} />
-          <AboutSection onContactClick={() => navigate('contact')} />
+          <div className="bg-[#0C0C0C] pb-8">
+            <Navbar currentPage="about" onNavigate={navigate} />
+          </div>
+          <MotionMetrics />
+          <MotionSystemCards />
+          <MotionOutro />
         </main>
       )}
 
       {page === 'services' && (
         <main>
-          <div className="bg-[#0C0C0C] pb-10">
-            <Navbar currentPage="services" onNavigate={navigate} />
-          </div>
-          <ServicesSection />
+          <Navbar currentPage="services" onNavigate={navigate} />
+          <MotionSystemCards />
+          <MotionOutro />
         </main>
       )}
 
       {page === 'projects' && (
         <main>
-          <div className="bg-[#0C0C0C] pb-10">
+          <div className="bg-[#0C0C0C] pb-8">
             <Navbar currentPage="projects" onNavigate={navigate} />
           </div>
           <ProjectsSection />
+          <MotionOutro />
         </main>
       )}
 
@@ -88,8 +84,6 @@ export default function App() {
           <ContactPage />
         </main>
       )}
-
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

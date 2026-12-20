@@ -11,69 +11,33 @@
   body,
   #root {
     background-color: #0C0C0C;
-    color: #D7E2EA;
-    font-family: 'Kanit', sans-serif;
+    color: #F5F4F0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     scroll-behavior: smooth;
   }
 }
 
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+}
+
 .hero-heading {
-  background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #B8B6B0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Hero portrait (Living Portrait) */
-.hero-portrait-wrap {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  width: min(340px, 84vw);
-  touch-action: pan-y;
-}
-@media (min-width: 640px) {
-  .hero-portrait-wrap {
-    top: auto;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 440px;
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
   }
-}
-@media (min-width: 768px) {
-  .hero-portrait-wrap {
-    width: 520px;
-  }
-}
-@media (min-width: 1024px) {
-  .hero-portrait-wrap {
-    width: clamp(560px, 74vh, 45vw);
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.hero-portrait-inner {
-  position: relative;
-  transition: transform 0.6s ease-in-out;
-  will-change: transform;
+.animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
 }
-.hero-portrait-inner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-#faceGl { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
-#faceProps { position: absolute; inset: 0; pointer-events: none; }
-#faceFly, #faceHand { position: absolute; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
-#faceFly { width: 6%; fill: #111; }
-#faceFly .wing { fill: rgba(220, 235, 255, .7); transform-origin: 16px 15px; animation: flap .05s linear infinite alternate; }
-#faceFly .wing.r { animation-direction: alternate-reverse; }
-@keyframes flap { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-#faceHand { width: 11%; fill: #fff; stroke: #0c0c0c; stroke-width: 1.4; stroke-linejoin: round; }
-#faceHand .grab { display: none; }
-#faceHand.shut .open { display: none; }
-#faceHand.shut .grab { display: block; }
