@@ -90,11 +90,19 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     url: 'https://shrisaimotors.vercel.app',
     image: './projects/shrisaimotors.png',
   },
+  {
+    num: '09',
+    name: 'Evaville Interior',
+    category: 'Frontend / Interior Studio',
+    tagline: 'Luxury interior design studio landing page with filterable project gallery, 4-step workflow, and WhatsApp consultation flow.',
+    url: 'https://gentle-tartufo-36b538.netlify.app',
+    image: './projects/evaville.png',
+  },
 ];
 
 const MORE_PROJECTS: BriefProjectItem[] = [
   {
-    num: '09',
+    num: '10',
     name: 'E-Commerce Packing Audit & CCTV Playback',
     category: 'Full-Stack / Video & RTSP',
     tagline:
@@ -107,7 +115,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '10',
+    num: '11',
     name: 'RentProof',
     category: 'Full-Stack / Property Tech',
     tagline:
@@ -120,7 +128,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '11',
+    num: '12',
     name: 'Modern E-Commerce Storefront',
     category: 'Frontend / Commerce',
     tagline:
@@ -133,7 +141,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-ecommerce-website',
   },
   {
-    num: '12',
+    num: '13',
     name: 'React Context API Todo',
     category: 'React / State API',
     tagline:
@@ -146,7 +154,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-todo-app',
   },
   {
-    num: '13',
+    num: '14',
     name: 'React CRUD & API App',
     category: 'React / REST APIs',
     tagline:
@@ -291,7 +299,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Additional Projects (opens Project Brief instead of raw GitHub) */}
       <div className="relative z-20 bg-[#0C0C0C] pt-16 max-w-6xl mx-auto">
         <h3 className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 mb-6">
-          More Projects (09–13)
+          More Projects (10–14)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MORE_PROJECTS.map(item => (

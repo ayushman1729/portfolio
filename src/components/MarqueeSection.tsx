@@ -47,6 +47,11 @@ const PROJECT_TILES: MarqueeTile[] = [
     title: 'Shri Sai Motors',
     url: 'https://shrisaimotors.vercel.app',
   },
+  {
+    src: './projects/evaville.png',
+    title: 'Evaville Interior',
+    url: 'https://gentle-tartufo-36b538.netlify.app',
+  },
 ];
 
 const ROW_1 = [...PROJECT_TILES, ...PROJECT_TILES, ...PROJECT_TILES];
