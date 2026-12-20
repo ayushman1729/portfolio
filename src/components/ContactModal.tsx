@@ -54,15 +54,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ open, onClose }) => 
         </p>
 
         <div className="flex flex-col gap-3 mb-6">
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 px-4 py-3">
-            <a href={`mailto:${email}`} className="flex items-center gap-3 text-sm hover:underline">
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-2xl border border-[#D7E2EA]/20 px-4 py-3">
+            <a href={`mailto:${email}`} className="flex items-center gap-2.5 sm:gap-3 text-sm hover:underline min-w-0 flex-1">
               <Mail className="w-4 h-4 shrink-0" />
-              <span>{email}</span>
+              <span className="truncate">{email}</span>
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#D7E2EA]/30 hover:bg-[#D7E2EA]/10 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider px-3 py-1.5 rounded-full border border-[#D7E2EA]/30 hover:bg-[#D7E2EA]/10 cursor-pointer shrink-0"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copied ? 'Copied' : 'Copy'}

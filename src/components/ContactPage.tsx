@@ -36,15 +36,15 @@ export const ContactPage: React.FC = () => {
         </FadeIn>
 
         <FadeIn delay={0.25} y={20} className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-          <div className="rounded-[28px] border border-[#D7E2EA]/25 bg-[#121212] p-6 flex items-center justify-between gap-4">
-            <a href={`mailto:${email}`} className="flex items-center gap-3 text-sm sm:text-base hover:underline">
+          <div className="rounded-[28px] border border-[#D7E2EA]/25 bg-[#121212] p-4 sm:p-6 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+            <a href={`mailto:${email}`} className="flex items-center gap-2.5 sm:gap-3 text-sm sm:text-base hover:underline min-w-0 flex-1">
               <Mail className="w-5 h-5 shrink-0 text-[#BBCCD7]" />
-              <span>{email}</span>
+              <span className="truncate">{email}</span>
             </a>
             <button
               type="button"
               onClick={copyEmail}
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider px-3.5 py-2 rounded-full border border-[#D7E2EA]/30 hover:bg-[#D7E2EA]/10 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider px-3 sm:px-3.5 py-2 rounded-full border border-[#D7E2EA]/30 hover:bg-[#D7E2EA]/10 cursor-pointer shrink-0"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copied ? 'Copied' : 'Copy'}
