@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Sparkles } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 
 const FALLBACK_SRC =
@@ -622,12 +623,13 @@ export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true, o
           <button
             type="button"
             onClick={onBubbleClick}
-            className="group absolute -top-6 sm:-top-4 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded-2xl border border-[#D7E2EA]/35 bg-[#16161A]/95 px-3.5 py-2 text-[11px] sm:text-xs font-normal tracking-wide text-[#D7E2EA] shadow-xl backdrop-blur-md transition-all duration-200 hover:border-[#D7E2EA] hover:bg-[#1E1E24] hover:scale-[1.03] cursor-pointer"
+            className="group absolute right-1 sm:right-auto sm:left-[82%] md:left-[85%] top-[10%] sm:top-[42%] -translate-y-1/2 z-30 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#B600A8]/55 bg-[#16161A]/95 px-3.5 py-2 text-[11px] sm:text-xs font-normal tracking-wide text-[#D7E2EA] shadow-xl backdrop-blur-md transition-all duration-200 hover:border-[#D7E2EA] hover:bg-[#1E1E24] hover:scale-[1.03] cursor-pointer"
           >
+            <Sparkles className="w-3.5 h-3.5 text-[#D946EF] shrink-0" aria-hidden="true" />
             <span>Hi, I&apos;m Mina. How can I help you?</span>
             <span
               aria-hidden="true"
-              className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-3 w-3 rotate-45 border-b border-r border-[#D7E2EA]/35 bg-[#16161A]/95 transition-colors group-hover:border-[#D7E2EA] group-hover:bg-[#1E1E24]"
+              className="hidden sm:block absolute -left-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 border-b border-l border-[#B600A8]/55 bg-[#16161A]/95 transition-colors group-hover:border-[#D7E2EA] group-hover:bg-[#1E1E24]"
             />
           </button>
         )}
