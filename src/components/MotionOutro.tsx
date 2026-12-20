@@ -30,7 +30,7 @@ export const MotionOutro: React.FC = () => {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="text-sm sm:text-base font-semibold">
-            Full-Stack &amp; AI Software Engineer · Gurugram, India (Open to Berlin / Remote)
+            Full-Stack &amp; AI Software Engineer · Gurugram, India
           </div>
           <div className="font-serif-italic text-4xl sm:text-5xl md:text-6xl leading-none">
             Let&apos;s talk.

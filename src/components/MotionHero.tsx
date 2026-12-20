@@ -148,7 +148,7 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
             className="flex items-center gap-2.5 text-sm sm:text-base text-[#F5F4F0]/75"
           >
             <span className="h-2 w-2 rounded-full bg-[#FF5500] animate-pulse" />
-            <span>Full-Stack &amp; AI Engineer · Gurugram / Berlin-ready</span>
+            <span>Full-Stack &amp; AI Engineer · Gurugram, India</span>
           </motion.div>
 
           {/* Animated statement write-in */}
