@@ -626,7 +626,7 @@ export const LivingPortrait: React.FC<LivingPortraitProps> = ({ active = true, o
             className="group absolute right-1 sm:right-auto sm:left-[82%] md:left-[85%] top-[10%] sm:top-[42%] -translate-y-1/2 z-30 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#B600A8]/55 bg-[#16161A]/95 px-3.5 py-2 text-[11px] sm:text-xs font-normal tracking-wide text-[#D7E2EA] shadow-xl backdrop-blur-md transition-all duration-200 hover:border-[#D7E2EA] hover:bg-[#1E1E24] hover:scale-[1.03] cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#D946EF] shrink-0" aria-hidden="true" />
-            <span>Hi, I&apos;m Mina. How can I help you?</span>
+            <span>Hi, I&apos;m Mina AI Assistant. How can I help you?</span>
             <span
               aria-hidden="true"
               className="hidden sm:block absolute -left-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 border-b border-l border-[#B600A8]/55 bg-[#16161A]/95 transition-colors group-hover:border-[#D7E2EA] group-hover:bg-[#1E1E24]"
