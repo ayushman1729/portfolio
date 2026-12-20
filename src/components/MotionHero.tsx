@@ -7,13 +7,17 @@ interface MotionHeroProps {
   onNavigate: (page: PageRoute) => void;
 }
 
+const GREETING = "Hi, I'm";
+const FIRST_NAME = 'AYUSHMAN';
+const LAST_NAME = 'SINGH';
+
 export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
   return (
     <section className="relative min-h-[100svh] flex flex-col justify-between bg-[#0C0C0C] text-[#F5F4F0] overflow-hidden">
       {/* Subtle orange radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full opacity-20 blur-[140px]"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[720px] rounded-full opacity-25 blur-[140px]"
         style={{ background: '#FF5500' }}
       />
 
@@ -21,8 +25,8 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
       <motion.header
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 flex items-center justify-between px-5 sm:px-8 md:px-12 pt-6 md:pt-8"
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-between gap-4 px-5 sm:px-8 md:px-12 pt-6 md:pt-8"
       >
         <a
           href="#/"
@@ -30,20 +34,20 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
             e.preventDefault();
             onNavigate('home');
           }}
-          className="inline-flex items-center gap-2.5 text-sm font-bold tracking-wider uppercase"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase shrink-0"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5500]" />
           <span>Ayushman</span>
         </a>
 
-        <nav className="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium uppercase tracking-wider text-[#F5F4F0]/80">
+        <nav className="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-sm font-medium uppercase tracking-wider text-[#F5F4F0]/80">
           <a
             href="#about"
             onClick={e => {
               e.preventDefault();
               onNavigate('about');
             }}
-            className="hover:text-[#FF5500] transition-colors"
+            className="hover:text-[#FF5500] transition-colors whitespace-nowrap"
           >
             About
           </a>
@@ -53,7 +57,7 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
               e.preventDefault();
               onNavigate('projects');
             }}
-            className="hover:text-[#FF5500] transition-colors"
+            className="hover:text-[#FF5500] transition-colors whitespace-nowrap"
           >
             Projects
           </a>
@@ -63,7 +67,7 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
               e.preventDefault();
               onNavigate('contact');
             }}
-            className="rounded-full bg-[#FF5500] px-4 py-1.5 text-[#0C0C0C] font-semibold hover:bg-[#ff6d24] transition-colors"
+            className="rounded-full bg-[#FF5500] px-3.5 sm:px-4 py-1.5 text-[#0C0C0C] font-semibold hover:bg-[#ff6d24] transition-colors whitespace-nowrap shrink-0"
           >
             Let&apos;s talk
           </a>
@@ -71,57 +75,104 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
       </motion.header>
 
       {/* Main Kinetic Stage */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 md:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
-        {/* Left: Kinetic Typography */}
-        <div className="lg:col-span-7 flex flex-col gap-5">
-          <motion.span
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-serif-italic text-2xl sm:text-3xl md:text-4xl text-[#F5F4F0]/85"
-          >
-            Hi, I&apos;m
-          </motion.span>
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-12 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
+        {/* Left: Kinetic Typewriter / Stagger Typography */}
+        <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          {/* Animated "Hi, I'm" write-in */}
+          <div className="font-serif-italic text-2xl sm:text-3xl md:text-4xl text-[#F5F4F0]/90 flex">
+            {GREETING.split('').map((ch, idx) => (
+              <motion.span
+                key={`g-${idx}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.08 + idx * 0.045 }}
+                className="inline-block whitespace-pre"
+              >
+                {ch}
+              </motion.span>
+            ))}
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="font-extrabold uppercase tracking-tight leading-[0.9] text-[13vw] sm:text-[10vw] lg:text-[5.8rem]"
-          >
-            <span className="inline-flex items-center flex-wrap gap-x-3">
-              <span>AYUSH</span>
-              <span className="inline-block h-[0.72em] w-[1.35em] rounded-full bg-[#FF5500] shadow-[0_0_40px_rgba(255,85,0,0.65)] align-middle" />
-              <span>MAN</span>
+          {/* Single-line AYUSHMAN + SINGH with kinetic letter reveal */}
+          <h1 className="font-extrabold uppercase tracking-tight leading-[0.92] text-[11vw] sm:text-[4.2rem] md:text-[5rem] lg:text-[5.2rem] xl:text-[5.8rem]">
+            <span className="block whitespace-nowrap overflow-hidden">
+              {FIRST_NAME.split('').map((ch, idx) => (
+                <motion.span
+                  key={`f-${idx}`}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.35 + idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block"
+                >
+                  {ch}
+                </motion.span>
+              ))}
             </span>
-            <br />
-            <span className="text-[#F5F4F0]">SINGH</span>
-          </motion.h1>
+
+            <span className="mt-1 flex items-center gap-3 sm:gap-4 whitespace-nowrap overflow-hidden">
+              <span>
+                {LAST_NAME.split('').map((ch, idx) => (
+                  <motion.span
+                    key={`l-${idx}`}
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.68 + idx * 0.045,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    {ch}
+                  </motion.span>
+                ))}
+              </span>
+              <motion.span
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.92, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: 'left center' }}
+                className="inline-block h-[0.62em] w-[1.25em] rounded-full bg-[#FF5500] shadow-[0_0_40px_rgba(255,85,0,0.7)]"
+              />
+            </span>
+          </h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.32 }}
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 1.0 }}
             className="flex items-center gap-2.5 text-sm sm:text-base text-[#F5F4F0]/75"
           >
-            <span className="h-2 w-2 rounded-full bg-[#FF5500]" />
+            <span className="h-2 w-2 rounded-full bg-[#FF5500] animate-pulse" />
             <span>Full-Stack &amp; AI Engineer · Gurugram / Berlin-ready</span>
           </motion.div>
 
+          {/* Animated statement write-in */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.44 }}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight pt-2"
+            transition={{ duration: 0.55, delay: 1.12 }}
+            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight pt-1"
           >
             I turn complexity into{' '}
-            <span className="text-[#FF5500]">clarity.</span>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, delay: 1.32 }}
+              className="inline-block text-[#FF5500]"
+            >
+              clarity.
+            </motion.span>
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
+            transition={{ duration: 0.55, delay: 1.42 }}
             className="flex flex-wrap items-center gap-3 pt-2"
           >
             <a
@@ -145,11 +196,11 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
           </motion.div>
         </div>
 
-        {/* Right: Rotating Circular Ring + Real Portrait */}
+        {/* Right: Rotating Circular Ring + Warm Orange-Matched Portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, scale: 0.85, rotate: -12 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 flex items-center justify-center"
         >
           <div className="relative w-[270px] h-[270px] sm:w-[340px] sm:h-[340px] flex items-center justify-center">
@@ -194,12 +245,31 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
               </text>
             </svg>
 
-            {/* Inner Circular Portrait */}
-            <div className="absolute w-[186px] h-[186px] sm:w-[236px] sm:h-[236px] rounded-full overflow-hidden border-2 border-[#FF5500] shadow-[0_0_50px_rgba(255,85,0,0.3)] bg-[#161618]">
+            {/* Inner Circular Portrait — graded to match #0C0C0C + #FF5500 theme */}
+            <div className="absolute w-[186px] h-[186px] sm:w-[236px] sm:h-[236px] rounded-full overflow-hidden border-2 border-[#FF5500] shadow-[0_0_60px_rgba(255,85,0,0.4)] bg-[#1A0D06]">
               <img
                 src="./ayushman.jpg"
                 alt="Ayushman Singh"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-top brightness-95 contrast-115 saturate-90 sepia-[0.18]"
+              />
+              {/* Warm orange studio rim & vignette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 42%, rgba(255,85,0,0.12) 35%, rgba(12,12,12,0.58) 100%)',
+                  mixBlendMode: 'multiply',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(255,85,0,0.18) 0%, transparent 45%, rgba(255,85,0,0.22) 100%)',
+                  mixBlendMode: 'soft-light',
+                }}
               />
             </div>
           </div>
@@ -207,7 +277,7 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
       </div>
 
       {/* Bottom Orange Progress Bar */}
-      <div className="relative z-10 px-5 sm:px-8 md:px-12 pb-5 flex items-center justify-between text-[11px] uppercase tracking-widest text-[#F5F4F0]/50">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 md:px-12 pb-5 flex items-center justify-between text-[11px] uppercase tracking-widest text-[#F5F4F0]/50">
         <span>Software Engineer · Genius Vision Digital</span>
         <div className="hidden sm:block h-1 w-40 rounded-full bg-[#F5F4F0]/10 overflow-hidden">
           <motion.div
