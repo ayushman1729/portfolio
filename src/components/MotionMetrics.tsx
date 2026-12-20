@@ -42,10 +42,10 @@ const AnimatedCounter: React.FC<CounterProps> = ({ to, suffix = '', label, sub }
 };
 
 const CLUSTERS = [
-  { name: 'Frontend & Motion', count: '15+ Components', x: '24%', y: '34%' },
-  { name: 'AI & LLM Agents', count: 'Gemini Calling', x: '68%', y: '26%' },
-  { name: 'PostgreSQL & Locking', count: '0 Double-Book', x: '52%', y: '66%' },
-  { name: 'RTSP & HLS Video', count: 'Zero-Lag FFmpeg', x: '80%', y: '68%' },
+  { name: 'Frontend & Motion', count: '15+ Components', x: '26%', y: '28%' },
+  { name: 'AI & LLM Agents', count: 'Gemini Calling', x: '72%', y: '28%' },
+  { name: 'PostgreSQL & Locking', count: '0 Double-Book', x: '30%', y: '72%' },
+  { name: 'RTSP & HLS Video', count: 'Zero-Lag FFmpeg', x: '76%', y: '72%' },
 ];
 
 export const MotionMetrics: React.FC = () => {
