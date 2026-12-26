@@ -8,6 +8,11 @@ interface MarqueeTile {
 
 const PROJECT_TILES: MarqueeTile[] = [
   {
+    src: './projects/leadbot.png',
+    title: 'LeadBot AI — Embeddable Chatbot SaaS',
+    url: 'https://leatbot.onrender.com',
+  },
+  {
     src: './projects/blendy.png',
     title: 'Blendy — Real Fruit Smoothies',
     url: 'https://drinkblendy.vercel.app',
@@ -51,11 +56,6 @@ const PROJECT_TILES: MarqueeTile[] = [
     src: './projects/evaville.png',
     title: 'Evaville Interior',
     url: 'https://gentle-tartufo-36b538.netlify.app',
-  },
-  {
-    src: './projects/leadbot.png',
-    title: 'LeadBot AI — Embeddable Chatbot SaaS',
-    url: 'https://leatbot.onrender.com',
   },
 ];
 

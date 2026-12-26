@@ -27,6 +27,14 @@ interface BriefProjectItem {
 const FEATURED_PROJECTS: ProjectItem[] = [
   {
     num: '01',
+    name: 'LeadBot AI — Embeddable Chatbot SaaS',
+    category: 'AI / Full-Stack SaaS',
+    tagline: 'Multi-tenant AI support & lead-capture chatbot SaaS with 1-line embeddable widget, URL crawler, Gemini AI, and Leads CRM.',
+    url: 'https://leatbot.onrender.com',
+    image: './projects/leadbot.png',
+  },
+  {
+    num: '02',
     name: 'Blendy — Real Fruit Smoothies',
     category: 'Frontend / Brand & Storefront',
     tagline: 'Interactive 3D flavour carousel storefront with Mix & Match 4-pack builder and slide-out cart.',
@@ -34,7 +42,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/blendy.png',
   },
   {
-    num: '02',
+    num: '03',
     name: 'ClothShop — Nike Runway',
     category: 'Frontend / 3D Carousel',
     tagline: 'Interactive 3D streetwear lookbook with custom <runway-section> element, garment pins, and styling bag.',
@@ -42,7 +50,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/clothshop.png',
   },
   {
-    num: '03',
+    num: '04',
     name: 'AI Tools Hub',
     category: 'AI / Full-Stack',
     tagline: 'Minimalist AI writing suite with Text Rewriter, Paragraph Generator, Hashtags, and Email Writer.',
@@ -50,7 +58,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/ai-tools-hub.png',
   },
   {
-    num: '04',
+    num: '05',
     name: 'SwiftCart AI',
     category: 'AI / GenAI',
     tagline: 'Autonomous customer service agent using LLM Function Calling and live SQLite database operations.',
@@ -58,7 +66,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/swiftcart.png',
   },
   {
-    num: '05',
+    num: '06',
     name: 'TicketRush',
     category: 'Full-Stack',
     tagline: 'High-concurrency flash-sale ticketing engine with PostgreSQL row-level locking and 7-min TTL holds.',
@@ -66,7 +74,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/ticketrush.png',
   },
   {
-    num: '06',
+    num: '07',
     name: 'React E-Commerce Dashboard',
     category: 'React / Redux Toolkit',
     tagline:
@@ -75,7 +83,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/pulseadmin.png',
   },
   {
-    num: '07',
+    num: '08',
     name: 'EchoPulse',
     category: 'Full-Stack / API',
     tagline: 'In-browser API workbench and telemetry engine with latency tracking and JSON payload inspection.',
@@ -83,7 +91,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/echopulse.png',
   },
   {
-    num: '08',
+    num: '09',
     name: 'Shri Sai Motors',
     category: 'Full-Stack / Dealership',
     tagline: 'Modern automotive dealership & service website with inventory showcase and booking workflow.',
@@ -91,20 +99,12 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/shrisaimotors.png',
   },
   {
-    num: '09',
+    num: '10',
     name: 'Evaville Interior',
     category: 'Frontend / Interior Studio',
     tagline: 'Luxury interior design studio landing page with filterable project gallery, 4-step workflow, and WhatsApp consultation flow.',
     url: 'https://gentle-tartufo-36b538.netlify.app',
     image: './projects/evaville.png',
-  },
-  {
-    num: '10',
-    name: 'LeadBot AI — Embeddable Chatbot SaaS',
-    category: 'AI / Full-Stack SaaS',
-    tagline: 'Multi-tenant AI support & lead-capture chatbot SaaS with 1-line embeddable widget, URL crawler, Gemini AI, and Leads CRM.',
-    url: 'https://leatbot.onrender.com',
-    image: './projects/leadbot.png',
   },
 ];
 
