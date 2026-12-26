@@ -245,30 +245,20 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
               </text>
             </svg>
 
-            {/* Inner Circular Portrait — graded to match #0C0C0C + #FF5500 theme */}
-            <div className="absolute w-[186px] h-[186px] sm:w-[236px] sm:h-[236px] rounded-full overflow-hidden border-2 border-[#FF5500] shadow-[0_0_60px_rgba(255,85,0,0.4)] bg-[#1A0D06]">
+            {/* Inner Circular Portrait — crisp natural color inside #FF5500 ring */}
+            <div className="absolute w-[186px] h-[186px] sm:w-[236px] sm:h-[236px] rounded-full overflow-hidden border-2 border-[#FF5500] shadow-[0_0_50px_rgba(255,85,0,0.35)] bg-[#0C0C0C]">
               <img
                 src="./ayushman.jpg"
                 alt="Ayushman Singh"
-                className="w-full h-full object-cover object-top brightness-95 contrast-115 saturate-90 sepia-[0.18]"
+                className="w-full h-full object-cover object-top"
               />
-              {/* Warm orange studio rim & vignette */}
+              {/* Subtle neutral edge vignette without color tint */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 42%, rgba(255,85,0,0.12) 35%, rgba(12,12,12,0.58) 100%)',
-                  mixBlendMode: 'multiply',
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(255,85,0,0.18) 0%, transparent 45%, rgba(255,85,0,0.22) 100%)',
-                  mixBlendMode: 'soft-light',
+                    'radial-gradient(circle at 50% 45%, transparent 65%, rgba(12,12,12,0.32) 100%)',
                 }}
               />
             </div>
