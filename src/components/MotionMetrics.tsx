@@ -69,10 +69,10 @@ export const MotionMetrics: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <AnimatedCounter
-            to={14}
+            to={15}
             suffix="+"
             label="Shipped Projects"
-            sub="9 live Vercel & Netlify deployments + 5 full-stack/React systems."
+            sub="10 live Vercel, Netlify & Render deployments + 5 full-stack/React systems."
           />
           <AnimatedCounter
             to={15}

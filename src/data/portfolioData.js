@@ -52,6 +52,20 @@ export const experience = [
 
 export const projects = [
   {
+    title: "LeadBot AI — Embeddable Support & Lead-Capture SaaS",
+    tagline: "Multi-tenant AI chatbot SaaS with 1-line embeddable widget, URL knowledge crawler, Gemini AI replies, and Leads CRM.",
+    category: "AI / Full-Stack",
+    date: "Dec 2026",
+    problem:
+      "Small businesses and service websites lose high-intent visitors after hours because setting up custom AI support bots and CRM lead capture usually requires complex engineering.",
+    solution:
+      "Built a multi-tenant Node.js + Express + MongoDB SaaS platform featuring workspace authentication, automated website URL crawling, Google Gemini AI integration with local-matcher fallback, automatic phone/email lead extraction, and a 1-line `<script>` widget deployable on any site.",
+    tech: ["Node.js", "Express 5", "MongoDB", "Google Gemini API", "Vanilla JS Widget", "Render"],
+    github: "https://github.com/ayushman1729",
+    demo: "https://leatbot.onrender.com",
+    featured: true
+  },
+  {
     title: "AI Tools Hub — Free Writing & Productivity Suite",
     tagline: "Minimalist, production-ready AI writing suite featuring Text Rewriter, Paragraph Generator, Hashtag Generator, and Email Writer.",
     category: "AI / Full-Stack",

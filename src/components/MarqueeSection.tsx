@@ -52,6 +52,11 @@ const PROJECT_TILES: MarqueeTile[] = [
     title: 'Evaville Interior',
     url: 'https://gentle-tartufo-36b538.netlify.app',
   },
+  {
+    src: './projects/leadbot.png',
+    title: 'LeadBot AI — Embeddable Chatbot SaaS',
+    url: 'https://leatbot.onrender.com',
+  },
 ];
 
 const ROW_1 = [...PROJECT_TILES, ...PROJECT_TILES, ...PROJECT_TILES];

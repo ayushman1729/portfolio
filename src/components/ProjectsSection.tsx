@@ -98,11 +98,19 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     url: 'https://gentle-tartufo-36b538.netlify.app',
     image: './projects/evaville.png',
   },
+  {
+    num: '10',
+    name: 'LeadBot AI — Embeddable Chatbot SaaS',
+    category: 'AI / Full-Stack SaaS',
+    tagline: 'Multi-tenant AI support & lead-capture chatbot SaaS with 1-line embeddable widget, URL crawler, Gemini AI, and Leads CRM.',
+    url: 'https://leatbot.onrender.com',
+    image: './projects/leadbot.png',
+  },
 ];
 
 const MORE_PROJECTS: BriefProjectItem[] = [
   {
-    num: '10',
+    num: '11',
     name: 'E-Commerce Packing Audit & CCTV Playback',
     category: 'Full-Stack / Video & RTSP',
     tagline:
@@ -115,7 +123,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '11',
+    num: '12',
     name: 'RentProof',
     category: 'Full-Stack / Property Tech',
     tagline:
@@ -128,7 +136,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '12',
+    num: '13',
     name: 'Modern E-Commerce Storefront',
     category: 'Frontend / Commerce',
     tagline:
@@ -141,7 +149,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-ecommerce-website',
   },
   {
-    num: '13',
+    num: '14',
     name: 'React Context API Todo',
     category: 'React / State API',
     tagline:
@@ -154,7 +162,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-todo-app',
   },
   {
-    num: '14',
+    num: '15',
     name: 'React CRUD & API App',
     category: 'React / REST APIs',
     tagline:
@@ -299,7 +307,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Additional Projects (opens Project Brief instead of raw GitHub) */}
       <div className="relative z-20 bg-[#0C0C0C] pt-16 max-w-6xl mx-auto">
         <h3 className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 mb-6">
-          More Projects (10–14)
+          More Projects (11–15)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MORE_PROJECTS.map(item => (
