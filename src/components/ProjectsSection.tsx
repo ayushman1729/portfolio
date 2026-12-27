@@ -35,6 +35,14 @@ const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     num: '02',
+    name: 'AttendFlow — Selfie & Geofenced Attendance',
+    category: 'AI / Full-Stack Production',
+    tagline: 'Anti-spoofing attendance platform (18+ active employees) with MediaPipe eye-blink liveness selfies, Haversine GPS geofencing, Supabase PostgreSQL, and Excel reports.',
+    url: 'https://attendance-app-eqkp.onrender.com',
+    image: './projects/attendflow.png',
+  },
+  {
+    num: '03',
     name: 'Blendy — Real Fruit Smoothies',
     category: 'Frontend / Brand & Storefront',
     tagline: 'Interactive 3D flavour carousel storefront with Mix & Match 4-pack builder and slide-out cart.',
@@ -42,7 +50,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/blendy.png',
   },
   {
-    num: '03',
+    num: '04',
     name: 'ClothShop — Nike Runway',
     category: 'Frontend / 3D Carousel',
     tagline: 'Interactive 3D streetwear lookbook with custom <runway-section> element, garment pins, and styling bag.',
@@ -50,7 +58,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/clothshop.png',
   },
   {
-    num: '04',
+    num: '05',
     name: 'AI Tools Hub',
     category: 'AI / Full-Stack',
     tagline: 'Minimalist AI writing suite with Text Rewriter, Paragraph Generator, Hashtags, and Email Writer.',
@@ -58,7 +66,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/ai-tools-hub.png',
   },
   {
-    num: '05',
+    num: '06',
     name: 'SwiftCart AI',
     category: 'AI / GenAI',
     tagline: 'Autonomous customer service agent using LLM Function Calling and live SQLite database operations.',
@@ -66,7 +74,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/swiftcart.png',
   },
   {
-    num: '06',
+    num: '07',
     name: 'TicketRush',
     category: 'Full-Stack',
     tagline: 'High-concurrency flash-sale ticketing engine with PostgreSQL row-level locking and 7-min TTL holds.',
@@ -74,7 +82,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/ticketrush.png',
   },
   {
-    num: '07',
+    num: '08',
     name: 'React E-Commerce Dashboard',
     category: 'React / Redux Toolkit',
     tagline:
@@ -83,7 +91,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/pulseadmin.png',
   },
   {
-    num: '08',
+    num: '09',
     name: 'EchoPulse',
     category: 'Full-Stack / API',
     tagline: 'In-browser API workbench and telemetry engine with latency tracking and JSON payload inspection.',
@@ -91,7 +99,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/echopulse.png',
   },
   {
-    num: '09',
+    num: '10',
     name: 'Shri Sai Motors',
     category: 'Full-Stack / Dealership',
     tagline: 'Modern automotive dealership & service website with inventory showcase and booking workflow.',
@@ -99,7 +107,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     image: './projects/shrisaimotors.png',
   },
   {
-    num: '10',
+    num: '11',
     name: 'Evaville Interior',
     category: 'Frontend / Interior Studio',
     tagline: 'Luxury interior design studio landing page with filterable project gallery, 4-step workflow, and WhatsApp consultation flow.',
@@ -110,7 +118,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
 
 const MORE_PROJECTS: BriefProjectItem[] = [
   {
-    num: '11',
+    num: '12',
     name: 'E-Commerce Packing Audit & CCTV Playback',
     category: 'Full-Stack / Video & RTSP',
     tagline:
@@ -123,7 +131,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '12',
+    num: '13',
     name: 'RentProof',
     category: 'Full-Stack / Property Tech',
     tagline:
@@ -136,7 +144,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '13',
+    num: '14',
     name: 'Modern E-Commerce Storefront',
     category: 'Frontend / Commerce',
     tagline:
@@ -149,7 +157,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-ecommerce-website',
   },
   {
-    num: '14',
+    num: '15',
     name: 'React Context API Todo',
     category: 'React / State API',
     tagline:
@@ -162,7 +170,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-todo-app',
   },
   {
-    num: '15',
+    num: '16',
     name: 'React CRUD & API App',
     category: 'React / REST APIs',
     tagline:
@@ -307,7 +315,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Additional Projects (opens Project Brief instead of raw GitHub) */}
       <div className="relative z-20 bg-[#0C0C0C] pt-16 max-w-6xl mx-auto">
         <h3 className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 mb-6">
-          More Projects (11–15)
+          More Projects (12–16)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MORE_PROJECTS.map(item => (

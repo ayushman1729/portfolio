@@ -13,6 +13,11 @@ const PROJECT_TILES: MarqueeTile[] = [
     url: 'https://leatbot.onrender.com',
   },
   {
+    src: './projects/attendflow.png',
+    title: 'AttendFlow — Selfie & Geofenced Attendance',
+    url: 'https://attendance-app-eqkp.onrender.com',
+  },
+  {
     src: './projects/blendy.png',
     title: 'Blendy — Real Fruit Smoothies',
     url: 'https://drinkblendy.vercel.app',

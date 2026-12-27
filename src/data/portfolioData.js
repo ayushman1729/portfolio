@@ -66,6 +66,20 @@ export const projects = [
     featured: true
   },
   {
+    title: "AttendFlow — Selfie & Geofenced Employee Attendance System",
+    tagline: "Mobile-first anti-spoofing attendance platform (18+ active employees) with AI eye-blink liveness selfies, server-enforced GPS geofencing, and Excel reporting.",
+    category: "AI / Full-Stack",
+    date: "Dec 2026",
+    problem:
+      "Small-to-medium teams rely on manual registers or expensive biometric hardware and face buddy-punching or remote location spoofing.",
+    solution:
+      "Built a production Node.js + Express 5 + Supabase PostgreSQL attendance platform using MediaPipe Face Landmarker eye-blink liveness detection with ~10–25 KB JPEG canvas compression, Haversine GPS geofencing, strict alternating IN/OUT multi-session hour tracking, scrypt auth, 45-day retention cleanup, and 2-sheet .xlsx exports.",
+    tech: ["Node.js", "Express 5", "PostgreSQL (Supabase)", "MediaPipe Face Landmarker", "SheetJS (xlsx)", "Render"],
+    github: "https://github.com/ayushman1729/Attendance-App",
+    demo: "https://attendance-app-eqkp.onrender.com",
+    featured: true
+  },
+  {
     title: "AI Tools Hub — Free Writing & Productivity Suite",
     tagline: "Minimalist, production-ready AI writing suite featuring Text Rewriter, Paragraph Generator, Hashtag Generator, and Email Writer.",
     category: "AI / Full-Stack",
