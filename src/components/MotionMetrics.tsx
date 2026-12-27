@@ -117,7 +117,7 @@ export const MotionMetrics: React.FC = () => {
             </p>
           </div>
 
-          <div className="lg:col-span-7 relative h-[220px] sm:h-[260px] rounded-2xl border border-[#F5F4F0]/10 bg-[#121215] overflow-hidden">
+          <div className="lg:col-span-7 relative min-h-[220px] sm:h-[260px] rounded-2xl border border-[#F5F4F0]/10 bg-[#121215] overflow-hidden">
             {/* Subtle grid */}
             <div
               aria-hidden="true"
@@ -128,26 +128,57 @@ export const MotionMetrics: React.FC = () => {
                 backgroundSize: '22px 22px',
               }}
             />
-            {CLUSTERS.map((node, idx) => (
-              <motion.div
-                key={node.name}
-                initial={{ scale: 0.7, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.12 * idx, duration: 0.45 }}
-                style={{ left: node.x, top: node.y }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
-              >
-                <span className="relative flex h-4 w-4">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5500] opacity-65" />
-                  <span className="relative inline-flex rounded-full h-4 w-4 bg-[#FF5500] border-2 border-[#0C0C0C]" />
-                </span>
-                <div className="whitespace-nowrap rounded-lg border border-[#FF5500]/50 bg-[#0C0C0C]/90 px-2.5 py-1 text-[11px] font-semibold shadow-lg">
-                  {node.name}{' '}
-                  <span className="text-[#FF5500] font-bold">{node.count}</span>
-                </div>
-              </motion.div>
-            ))}
+
+            {/* Mobile: clean stacked list so labels never collide */}
+            <div className="relative z-10 grid grid-cols-1 gap-2.5 p-4 sm:hidden">
+              {CLUSTERS.map((node, idx) => (
+                <motion.div
+                  key={node.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.08 * idx, duration: 0.35 }}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#FF5500]/40 bg-[#0C0C0C]/90 px-3.5 py-2.5 shadow-md"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="relative flex h-3 w-3 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5500] opacity-65" />
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-[#FF5500]" />
+                    </span>
+                    <span className="text-xs font-semibold text-[#F5F4F0] truncate">
+                      {node.name}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-[#FF5500] font-bold shrink-0">
+                    {node.count}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Tablet/Desktop: spatial glowing node map */}
+            <div className="hidden sm:block relative w-full h-full">
+              {CLUSTERS.map((node, idx) => (
+                <motion.div
+                  key={node.name}
+                  initial={{ scale: 0.7, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.12 * idx, duration: 0.45 }}
+                  style={{ left: node.x, top: node.y }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
+                >
+                  <span className="relative flex h-4 w-4">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF5500] opacity-65" />
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-[#FF5500] border-2 border-[#0C0C0C]" />
+                  </span>
+                  <div className="whitespace-nowrap rounded-lg border border-[#FF5500]/50 bg-[#0C0C0C]/90 px-2.5 py-1 text-[11px] font-semibold shadow-lg">
+                    {node.name}{' '}
+                    <span className="text-[#FF5500] font-bold">{node.count}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
