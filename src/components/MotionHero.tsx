@@ -183,7 +183,7 @@ export const MotionHero: React.FC<MotionHeroProps> = ({ onNavigate }) => {
               }}
               className="inline-flex items-center gap-2 rounded-full bg-[#FF5500] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#0C0C0C] hover:bg-[#ff6d24] transition-transform hover:scale-[1.03]"
             >
-              <span>Explore 16 Projects</span>
+              <span>Explore 18 Projects</span>
               <ArrowDownRight className="w-4 h-4" />
             </a>
             <button

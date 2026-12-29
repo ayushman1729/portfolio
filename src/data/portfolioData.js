@@ -80,6 +80,34 @@ export const projects = [
     featured: true
   },
   {
+    title: "Rajwada Royal Palace — Luxury Marriage Hall & Venue",
+    tagline: "Heritage-inspired wedding venue & palace lawn showcase with 360° virtual tour, packages, and booking workflow.",
+    category: "Frontend",
+    date: "Dec 2026",
+    problem:
+      "Wedding venues need an immersive way to showcase hall capacity, lawn decor, rooms, and packages before families schedule an on-site visit.",
+    solution:
+      "Built a responsive luxury venue landing experience featuring scene previews, 360° tour exploration, facility highlights (1,200+ guests, 24 AC rooms, valet parking), and instant WhatsApp/call booking actions.",
+    tech: ["React.js", "Tailwind CSS", "Responsive UI", "Vercel"],
+    github: "https://github.com/ayushman1729",
+    demo: "https://marriage-hall-ashen.vercel.app",
+    featured: true
+  },
+  {
+    title: "Shree Balaji Pharmacy — Verified Medical Store Portal",
+    tagline: "UP FSDA verified local pharmacy portal with medicine search, prescription upload, weekly stock disclosures, and WhatsApp ordering.",
+    category: "Frontend / Commerce",
+    date: "Dec 2026",
+    problem:
+      "Local pharmacies lack transparent online medicine availability, prescription upload flows, and quick 30-minute neighborhood ordering.",
+    solution:
+      "Developed a clean pharmacy storefront featuring salt/brand search, category filtering (Tablets, Syrups, Diabetes & BP, Surgical, OTC), prescription upload, cart management, and WhatsApp ordering.",
+    tech: ["React.js", "Tailwind CSS", "Search & Filters", "Vercel"],
+    github: "https://github.com/ayushman1729",
+    demo: "https://medical-store-ten-rho.vercel.app",
+    featured: true
+  },
+  {
     title: "AI Tools Hub — Free Writing & Productivity Suite",
     tagline: "Minimalist, production-ready AI writing suite featuring Text Rewriter, Paragraph Generator, Hashtag Generator, and Email Writer.",
     category: "AI / Full-Stack",

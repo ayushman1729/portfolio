@@ -62,6 +62,16 @@ const PROJECT_TILES: MarqueeTile[] = [
     title: 'Evaville Interior',
     url: 'https://gentle-tartufo-36b538.netlify.app',
   },
+  {
+    src: './projects/marriage-hall.png',
+    title: 'Rajwada Royal Palace',
+    url: 'https://marriage-hall-ashen.vercel.app',
+  },
+  {
+    src: './projects/medical-store.png',
+    title: 'Shree Balaji Pharmacy',
+    url: 'https://medical-store-ten-rho.vercel.app',
+  },
 ];
 
 const ROW_1 = [...PROJECT_TILES, ...PROJECT_TILES, ...PROJECT_TILES];

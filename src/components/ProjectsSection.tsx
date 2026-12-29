@@ -114,11 +114,27 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     url: 'https://gentle-tartufo-36b538.netlify.app',
     image: './projects/evaville.png',
   },
+  {
+    num: '12',
+    name: 'Rajwada Royal Palace',
+    category: 'Frontend / Heritage Wedding Venue',
+    tagline: 'Luxury marriage hall & palace lawn showcase with 360° tour, date booking, packages, and WhatsApp inquiry flow.',
+    url: 'https://marriage-hall-ashen.vercel.app',
+    image: './projects/marriage-hall.png',
+  },
+  {
+    num: '13',
+    name: 'Shree Balaji Pharmacy',
+    category: 'Frontend / Medical Storefront',
+    tagline: 'UP FSDA verified local pharmacy portal with medicine search, prescription upload, WhatsApp ordering, and category filters.',
+    url: 'https://medical-store-ten-rho.vercel.app',
+    image: './projects/medical-store.png',
+  },
 ];
 
 const MORE_PROJECTS: BriefProjectItem[] = [
   {
-    num: '12',
+    num: '14',
     name: 'E-Commerce Packing Audit & CCTV Playback',
     category: 'Full-Stack / Video & RTSP',
     tagline:
@@ -131,7 +147,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '13',
+    num: '15',
     name: 'RentProof',
     category: 'Full-Stack / Property Tech',
     tagline:
@@ -144,7 +160,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729',
   },
   {
-    num: '14',
+    num: '16',
     name: 'Modern E-Commerce Storefront',
     category: 'Frontend / Commerce',
     tagline:
@@ -157,7 +173,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-ecommerce-website',
   },
   {
-    num: '15',
+    num: '17',
     name: 'React Context API Todo',
     category: 'React / State API',
     tagline:
@@ -170,7 +186,7 @@ const MORE_PROJECTS: BriefProjectItem[] = [
     githubUrl: 'https://github.com/ayushman1729/react-todo-app',
   },
   {
-    num: '16',
+    num: '18',
     name: 'React CRUD & API App',
     category: 'React / REST APIs',
     tagline:
@@ -315,7 +331,7 @@ export const ProjectsSection: React.FC = () => {
       {/* Additional Projects (opens Project Brief instead of raw GitHub) */}
       <div className="relative z-20 bg-[#0C0C0C] pt-16 max-w-6xl mx-auto">
         <h3 className="text-sm uppercase tracking-widest text-[#D7E2EA]/60 mb-6">
-          More Projects (12–16)
+          More Projects (14–18)
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {MORE_PROJECTS.map(item => (
