@@ -66,14 +66,14 @@ export const projects = [
     featured: true
   },
   {
-    title: "AttendFlow — Selfie & Geofenced Employee Attendance System",
-    tagline: "Mobile-first anti-spoofing attendance platform (18+ active employees) with AI eye-blink liveness selfies, server-enforced GPS geofencing, and Excel reporting.",
+    title: "AttendFlow — Selfie, Geofenced Attendance & Payroll System",
+    tagline: "Mobile-first anti-spoofing attendance & payroll platform (18+ active employees) with AI eye-blink liveness selfies, server-enforced GPS geofencing, automated salary/OT calculation, and Excel reporting.",
     category: "AI / Full-Stack",
     date: "Dec 2026",
     problem:
-      "Small-to-medium teams rely on manual registers or expensive biometric hardware and face buddy-punching or remote location spoofing.",
+      "Small-to-medium teams rely on manual registers or expensive biometric hardware, face buddy-punching/location spoofing, and spend hours computing monthly salaries and overtime.",
     solution:
-      "Built a production Node.js + Express 5 + Supabase PostgreSQL attendance platform using MediaPipe Face Landmarker eye-blink liveness detection with ~10–25 KB JPEG canvas compression, Haversine GPS geofencing, strict alternating IN/OUT multi-session hour tracking, scrypt auth, 45-day retention cleanup, and 2-sheet .xlsx exports.",
+      "Built a production Node.js + Express 5 + Supabase PostgreSQL attendance & payroll platform using MediaPipe Face Landmarker eye-blink liveness detection with ~10–25 KB JPEG canvas compression, Haversine GPS geofencing, strict alternating IN/OUT multi-session hour tracking, automated salary & overtime (OT) calculation, scrypt auth, 45-day retention cleanup, and 2-sheet .xlsx exports.",
     tech: ["Node.js", "Express 5", "PostgreSQL (Supabase)", "MediaPipe Face Landmarker", "SheetJS (xlsx)", "Render"],
     github: "https://github.com/ayushman1729/Attendance-App",
     demo: "https://attendance-app-eqkp.onrender.com",

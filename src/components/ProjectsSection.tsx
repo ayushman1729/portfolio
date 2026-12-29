@@ -35,9 +35,9 @@ const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     num: '02',
-    name: 'AttendFlow — Selfie & Geofenced Attendance',
+    name: 'AttendFlow — Selfie, Geofenced Attendance & Payroll',
     category: 'AI / Full-Stack Production',
-    tagline: 'Anti-spoofing attendance platform (18+ active employees) with MediaPipe eye-blink liveness selfies, Haversine GPS geofencing, Supabase PostgreSQL, and Excel reports.',
+    tagline: 'Anti-spoofing attendance & payroll platform (18+ active employees) with MediaPipe eye-blink liveness selfies, GPS geofencing, automated salary & OT calculation, Supabase PostgreSQL, and Excel reports.',
     url: 'https://attendance-app-eqkp.onrender.com',
     image: './projects/attendflow.png',
   },
